@@ -1,0 +1,10 @@
+{
+    "configurations": [
+        {
+            "name": "Flutter (lib/screens/home/HomeOwner.dart)",
+            "type": "dart",
+            "request": "launch",
+            "program": "lib/screens/home/HomeOwner.dart"
+        }
+    ]
+}

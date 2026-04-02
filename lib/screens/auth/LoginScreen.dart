@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:project_thue_phong_tro/screens/auth/ForgotPasswordScreen.dart';
+import 'package:project_thue_phong_tro/screens/home/HomeOwner.dart';
+import 'package:project_thue_phong_tro/services/UserServiceMock.dart';
 import 'package:project_thue_phong_tro/widgets/Footer/LoginFooter.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -11,6 +13,28 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   bool isHidden = true; // 👁️ ẩn/hiện mật khẩu
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+
+  final userService = UserServiceMock();
+
+  void handleLogin() async {
+    final user = await userService.login(
+      emailController.text.trim(),
+      passwordController.text.trim(),
+    );
+
+    if (user != null) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => HomeOwner(user: user)),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Sai tài khoản hoặc mật khẩu")),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +97,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 5),
 
                 TextField(
+                  controller: emailController,
                   decoration: InputDecoration(
                     hintText: "example@gmail.com",
                     prefixIcon: const Icon(Icons.email_outlined),
@@ -95,6 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 5),
 
                 TextField(
+                  controller: passwordController,
                   obscureText: isHidden,
                   decoration: InputDecoration(
                     prefixIcon: const Icon(Icons.lock_outline),
@@ -154,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   width: double.infinity,
                   height: 55,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: handleLogin,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blueAccent[700],
                       shape: RoundedRectangleBorder(

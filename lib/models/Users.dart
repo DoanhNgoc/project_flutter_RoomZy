@@ -16,4 +16,22 @@ class Users {
     required this.password,
     this.phone,
   });
+  Users copyWith({
+    String? name,
+    DateTime? dob,
+    String? roleId,
+    String? email,
+    String? password,
+    String? phone,
+  }) {
+    return Users(
+      userId: userId,
+      name: name ?? this.name,
+      dob: dob ?? this.dob,
+      roleId: roleId ?? this.roleId,
+      email: email ?? this.email,
+      password: password ?? this.password,
+      phone: phone ?? this.phone,
+    );
+  }
 }
