@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:project_thue_phong_tro/screens/auth/LoginScreen.dart';
+import 'LoginScreen.dart';
 
 class CheckEmailScreen extends StatelessWidget {
   const CheckEmailScreen({super.key});

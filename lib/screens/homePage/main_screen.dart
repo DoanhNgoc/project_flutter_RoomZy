@@ -16,7 +16,7 @@ class _MainScreenState extends State<MainScreen> {
   int _roleIndex = 0;
   int _prevIndex = 0;
 
-  final List<Widget> _screens = const [
+  final List<Widget> _screens = [
     HomeScreen(),
     InvoiceListScreen(),
     SearchScreen(),
@@ -54,8 +54,11 @@ class _MainScreenState extends State<MainScreen> {
                 color: const Color(0xFF3B82F6),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.home_outlined,
-                  color: Colors.white, size: 18),
+              child: const Icon(
+                Icons.home_outlined,
+                color: Colors.white,
+                size: 18,
+              ),
             ),
             const SizedBox(width: 8),
             const Text(
@@ -78,18 +81,12 @@ class _MainScreenState extends State<MainScreen> {
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              children: [
-                _buildRoleButton("CHỦ", 0),
-                _buildRoleButton("VA", 1),
-              ],
+              children: [_buildRoleButton("CHỦ", 0), _buildRoleButton("VA", 1)],
             ),
           ),
         ],
       ),
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _screens,
-      ),
+      body: IndexedStack(index: _currentIndex, children: _screens),
       bottomNavigationBar: _buildAnimatedNavBar(),
     );
   }

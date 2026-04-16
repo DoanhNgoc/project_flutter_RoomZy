@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:project_thue_phong_tro/widgets/Footer/RegisterFooter.dart';
+import '../../widgets/Footer/RegisterFooter.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});

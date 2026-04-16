@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:project_thue_phong_tro/screens/auth/ForgotPasswordScreen.dart';
-import 'package:project_thue_phong_tro/widgets/Footer/LoginFooter.dart';
+import 'ForgotPasswordScreen.dart';
+import '../../widgets/Footer/LoginFooter.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

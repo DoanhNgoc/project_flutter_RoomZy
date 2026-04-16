@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:project_thue_phong_tro/screens/auth/RegisterScreen.dart';
+import '../../screens/auth/RegisterScreen.dart';
 
 class LoginFooter extends StatelessWidget {
   const LoginFooter({super.key});
