@@ -387,11 +387,17 @@ class _LandlordAddRoomScreenState extends State<LandlordAddRoomScreen> {
               horizontal: 14,
               vertical: 14,
             ),
+            suffixIconConstraints: const BoxConstraints(
+              minWidth: 60,
+              maxWidth: 70,
+              minHeight: 40,
+              maxHeight: 48,
+            ),
             suffixIcon: GestureDetector(
               onTap: () =>
                   setState(() => _areaUnit = _areaUnit == 'm²' ? 'ft²' : 'm²'),
               child: Container(
-                margin: const EdgeInsets.all(4),
+                margin: const EdgeInsets.fromLTRB(0, 6, 8, 6),
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF3F4F6),
@@ -464,8 +470,14 @@ class _LandlordAddRoomScreenState extends State<LandlordAddRoomScreen> {
               horizontal: 14,
               vertical: 14,
             ),
+            suffixIconConstraints: const BoxConstraints(
+              minWidth: 60,
+              maxWidth: 70,
+              minHeight: 40,
+              maxHeight: 48,
+            ),
             suffixIcon: Container(
-              margin: const EdgeInsets.all(4),
+              margin: const EdgeInsets.fromLTRB(0, 6, 8, 6),
               padding: const EdgeInsets.symmetric(horizontal: 12),
               decoration: BoxDecoration(
                 color: const Color(0xFFF3F4F6),
