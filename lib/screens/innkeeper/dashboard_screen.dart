@@ -29,31 +29,67 @@ class LandlordDashboardScreen extends StatelessWidget {
               _buildChartCard(),
               const SizedBox(height: 20),
               const Text(
-                'Việc cần làm',
+                'Danh sách dãy trọ',
                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF111827)),
               ),
               const SizedBox(height: 12),
-              _buildTodoCard(
-                icon: Icons.check_circle_outline,
-                iconBg: const Color(0xFFEFF6FF),
-                iconColor: const Color(0xFF2563EB),
-                title: 'Duyệt 2 hợp đồng',
-                subtitle: 'Avenue Quận 7',
-                actionLabel: 'Duyệt',
-                actionBg: const Color(0xFF2563EB),
-                actionTextColor: Colors.white,
+              _buildRoomBlock(
+                name: 'Dãy trọ Quận 7',
+                address: '12 Nguyễn Thị Thập, Q.7',
+                total: 20,
+                occupied: 17,
+                color: const Color(0xFF2563EB),
               ),
               const SizedBox(height: 10),
-              _buildTodoCard(
-                icon: Icons.notifications_outlined,
-                iconBg: const Color(0xFFFFF5F5),
-                iconColor: const Color(0xFFEF4444),
-                title: 'Nhắc nợ 3 phòng',
-                subtitle: 'Quá hạn > 5 ngày',
-                actionLabel: 'Gửi tin',
-                actionBg: Colors.white,
-                actionTextColor: const Color(0xFFEF4444),
-                actionBorder: const Color(0xFFFECACA),
+              _buildRoomBlock(
+                name: 'Nhà trọ Bình Thạnh',
+                address: '45 Đinh Tiên Hoàng, BT',
+                total: 15,
+                occupied: 10,
+                color: const Color(0xFF10B981),
+              ),
+              const SizedBox(height: 10),
+              _buildRoomBlock(
+                name: 'Khu trọ Gò Vấp',
+                address: '8 Lê Đức Thọ, Gò Vấp',
+                total: 12,
+                occupied: 8,
+                color: const Color(0xFFF59E0B),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'Đánh giá từ khách hàng',
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF111827)),
+              ),
+              const SizedBox(height: 12),
+              _buildReviewCard(
+                name: 'Nguyễn Văn An',
+                room: 'Phòng 101 - Quận 7',
+                stars: 5,
+                comment: 'Phòng sạch sẽ, thoáng mát. Chủ nhà nhiệt tình, hỗ trợ nhanh chóng!',
+                timeAgo: '2 giờ trước',
+                avatarColor: const Color(0xFF2563EB),
+                initials: 'AN',
+              ),
+              const SizedBox(height: 10),
+              _buildReviewCard(
+                name: 'Trần Thị Lan',
+                room: 'Phòng 205 - Bình Thạnh',
+                stars: 4,
+                comment: 'Giá hợp lý, vị trí tiện lợi. Wifi hơi chậm nhưng nhìn chung ổn.',
+                timeAgo: '1 ngày trước',
+                avatarColor: const Color(0xFF10B981),
+                initials: 'LT',
+              ),
+              const SizedBox(height: 10),
+              _buildReviewCard(
+                name: 'Lê Minh Khoa',
+                room: 'Phòng 08 - Gò Vấp',
+                stars: 5,
+                comment: 'Môi trường yên tĩnh, phù hợp để học và làm việc. Rất hài lòng!',
+                timeAgo: '3 ngày trước',
+                avatarColor: const Color(0xFFF59E0B),
+                initials: 'KL',
               ),
             ],
           ),
@@ -203,17 +239,15 @@ class LandlordDashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildTodoCard({
-    required IconData icon,
-    required Color iconBg,
-    required Color iconColor,
-    required String title,
-    required String subtitle,
-    required String actionLabel,
-    required Color actionBg,
-    required Color actionTextColor,
-    Color? actionBorder,
+  Widget _buildRoomBlock({
+    required String name,
+    required String address,
+    required int total,
+    required int occupied,
+    required Color color,
   }) {
+    final pct = occupied / total;
+    final empty = total - occupied;
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -225,33 +259,95 @@ class LandlordDashboardScreen extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 40, height: 40,
-            decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
-            child: Icon(icon, color: iconColor, size: 20),
+            width: 44, height: 44,
+            decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
+            child: Icon(Icons.apartment_rounded, color: color, size: 22),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
+                Text(name, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
                 const SizedBox(height: 2),
-                Text(subtitle, style: const TextStyle(fontSize: 10, color: Color(0xFF9CA3AF))),
+                Text(address, style: const TextStyle(fontSize: 10, color: Color(0xFF9CA3AF))),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: pct,
+                    minHeight: 5,
+                    backgroundColor: const Color(0xFFF0F2F5),
+                    valueColor: AlwaysStoppedAnimation<Color>(color),
+                  ),
+                ),
               ],
             ),
           ),
-          GestureDetector(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-              decoration: BoxDecoration(
-                color: actionBg,
-                borderRadius: BorderRadius.circular(20),
-                border: actionBorder != null ? Border.all(color: actionBorder) : null,
-              ),
-              child: Text(actionLabel,
-                  style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: actionTextColor)),
-            ),
+          const SizedBox(width: 12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text('$occupied/$total', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: color)),
+              const SizedBox(height: 2),
+              Text('$empty trống', style: const TextStyle(fontSize: 10, color: Color(0xFF9CA3AF))),
+            ],
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildReviewCard({
+    required String name,
+    required String room,
+    required int stars,
+    required String comment,
+    required String timeAgo,
+    required Color avatarColor,
+    required String initials,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFF0F2F5)),
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 6)],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 38, height: 38,
+                decoration: BoxDecoration(color: avatarColor, shape: BoxShape.circle),
+                child: Center(child: Text(initials, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Colors.white))),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(name, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
+                    Text(room, style: const TextStyle(fontSize: 10, color: Color(0xFF9CA3AF))),
+                  ],
+                ),
+              ),
+              Text(timeAgo, style: const TextStyle(fontSize: 10, color: Color(0xFF9CA3AF))),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: List.generate(5, (i) => Icon(
+              i < stars ? Icons.star_rounded : Icons.star_outline_rounded,
+              size: 14,
+              color: const Color(0xFFF59E0B),
+            )),
+          ),
+          const SizedBox(height: 6),
+          Text(comment, style: const TextStyle(fontSize: 12, color: Color(0xFF374151), height: 1.5)),
         ],
       ),
     );
